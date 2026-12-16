@@ -249,6 +249,10 @@ def main() -> None:
             "artifacts": entries,
         }
         entry["supersedes"] = PACK_LEGACY.get(pack["name"], [])
+        if pack.get("supports_in_memory"):
+            entry["supports_in_memory"] = True
+        if pack.get("default_shadow_mode"):
+            entry["default_shadow_mode"] = pack["default_shadow_mode"]
         if pack["name"] in by_name and by_name[pack["name"]] in packs:
             by_name[pack["name"]].update(entry)
         else:

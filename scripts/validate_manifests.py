@@ -48,6 +48,14 @@ for path in sorted((ROOT / "packs").glob("*.toml")):
             errors.append(f"{path}: {art} targets {meta.get('target')}, expected {expected}")
     if len({a.get("label", a.get("artifact")) for a in arts}) != len(arts):
         errors.append(f"{path}: duplicate artifacts")
+    if "supports_in_memory" in pack and not isinstance(pack["supports_in_memory"], bool):
+        errors.append(f"{path}: supports_in_memory must be a boolean")
+    if "default_shadow_mode" in pack:
+        mode = pack["default_shadow_mode"]
+        if mode not in ("minimal", "full"):
+            errors.append(f"{path}: default_shadow_mode must be 'minimal' or 'full', got {mode!r}")
+        if not pack.get("supports_in_memory"):
+            errors.append(f"{path}: default_shadow_mode requires supports_in_memory = true")
 
 for path in sorted((ROOT / "presets").glob("*.toml")):
     p = load(path)

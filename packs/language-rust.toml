@@ -4,6 +4,7 @@ version = "0.1.0"
 language = "rs"
 capabilities = ["language@rs/v1", "semantic-facts@rust/v1"]
 file_globs = ["**/*.rs"]
+supports_in_memory = true
 
 [[artifact]]
 kind = "parser"
