@@ -4,14 +4,6 @@
 
 use basalt_plugin_sdk::prelude::*;
 
-const FILE_BUF_OFFSET: usize = 8 * 1024 * 1024;
-const FILE_BUF_CAP: usize = 256 * 1024;
-
-#[link(wasm_import_module = "env")]
-extern "C" {
-    fn basalt_read_file(path_ptr: i32, path_len: i32, out_ptr: i32, out_cap: i32) -> i32;
-}
-
 basalt_plugin_meta! {
     name:              "rust-review-actions",
     version:           env!("CARGO_PKG_VERSION"),
@@ -47,11 +39,7 @@ fn action_descriptors() -> Vec<ReviewActionDescriptor> {
 }
 
 #[basalt_plugin]
-fn review_actions(workspace_root: &str, _session_workspace: &str) -> Vec<ReviewActionDescriptor> {
-    if !has_cargo_manifest(workspace_root) {
-        return Vec::new();
-    }
-
+fn review_actions(_workspace_root: &str, _session_workspace: &str) -> Vec<ReviewActionDescriptor> {
     action_descriptors()
 }
 
@@ -228,31 +216,6 @@ fn parse_cargo_test_line(trimmed: &str, state: &[u8]) -> (Vec<u8>, Vec<AgentEven
     }
 
     (parse_state.encode(), events)
-}
-
-fn has_cargo_manifest(root: &str) -> bool {
-    let manifest = if root.ends_with('/') {
-        format!("{root}Cargo.toml")
-    } else {
-        format!("{root}/Cargo.toml")
-    };
-    read_host_file(&manifest).is_some()
-}
-
-fn read_host_file(path: &str) -> Option<Vec<u8>> {
-    let n = unsafe {
-        basalt_read_file(
-            path.as_ptr() as i32,
-            path.len() as i32,
-            FILE_BUF_OFFSET as i32,
-            FILE_BUF_CAP as i32,
-        )
-    };
-    if n <= 0 {
-        return None;
-    }
-    let bytes = unsafe { std::slice::from_raw_parts(FILE_BUF_OFFSET as *const u8, n as usize) };
-    Some(bytes.to_vec())
 }
 
 #[cfg(test)]
