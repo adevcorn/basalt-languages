@@ -1398,6 +1398,7 @@ name = "rust-review-actions"
 version = "0.1.0"
 dependencies = [
  "basalt-plugin-sdk",
+ "serde_json",
 ]
 
 [[package]]
