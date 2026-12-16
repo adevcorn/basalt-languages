@@ -1,0 +1,18 @@
+[pack]
+name = "language-go"
+version = "0.1.0"
+language = "go"
+capabilities = ["language@go/v1", "semantic-facts@go/v1"]
+file_globs = ["**/*.go"]
+
+[[artifact]]
+kind = "parser"
+package = "basalt-plugin-parser-go"
+artifact = "go.wasm"
+parser_filename = "go"
+
+[[artifact]]
+kind = "plugin"
+package = "basalt-plugin-semantic-facts-go"
+artifact = "semantic_facts_go.wasm"
+install_as = "semantic-facts-go"

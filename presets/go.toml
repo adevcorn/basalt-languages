@@ -1,0 +1,31 @@
+[preset]
+name = "go"
+version = "0.1.0"
+description = "Go: language support, module model, review actions, and gopls"
+markers = ["**/go.mod", "**/go.work", "**/go.sum"]
+language_globs = ["**/*.go"]
+require_language_files = true
+
+[[member]]
+name = "language-go"
+version = "^0.1"
+required = true
+recommended = true
+
+[[member]]
+name = "project-model-go"
+version = "^0.1"
+required = false
+recommended = true
+
+[[member]]
+name = "review-actions-go"
+version = "^0.1"
+required = false
+recommended = true
+
+[[member]]
+name = "lsp-gopls"
+version = "^0.1"
+required = false
+recommended = true

@@ -9,6 +9,11 @@ artifact = "gleam.wasm"
 fixtures = ["calendar_sample.gleam"]
 
 [[language]]
+name = "go"
+artifact = "go.wasm"
+fixtures = ["sample.go"]
+
+[[language]]
 name = "csharp"
 artifact = "cs.wasm"
 fixtures = ["Sample.cs"]

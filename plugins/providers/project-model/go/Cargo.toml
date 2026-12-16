@@ -1,0 +1,11 @@
+[package]
+name = "go-project-model"
+version = "0.1.0"
+edition = "2021"
+description = "Go module project model provider for Basalt"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+basalt-plugin-sdk = { workspace = true }

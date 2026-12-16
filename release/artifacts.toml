@@ -72,6 +72,13 @@ source_repo = "basalt-plugin-parser-toml"
 target = "wasm32-wasip1"
 
 [[artifact]]
+package = "basalt-plugin-parser-go"
+artifact = "go.wasm"
+kind = "parser"
+source_repo = "basalt-plugin-parser-go"
+target = "wasm32-wasip1"
+
+[[artifact]]
 package = "basalt-plugin-semantic-facts-csharp"
 artifact = "semantic_facts_csharp.wasm"
 kind = "plugin"
@@ -110,6 +117,14 @@ kind = "plugin"
 source_repo = "basalt-plugin-semantic-facts-rust"
 target = "wasm32-unknown-unknown"
 plugin_name = "semantic-facts-rust"
+
+[[artifact]]
+package = "basalt-plugin-semantic-facts-go"
+artifact = "semantic_facts_go.wasm"
+kind = "plugin"
+source_repo = "basalt-plugin-semantic-facts-go"
+target = "wasm32-unknown-unknown"
+plugin_name = "semantic-facts-go"
 
 [[artifact]]
 package = "dotnet-project-model"
@@ -160,6 +175,14 @@ target = "wasm32-unknown-unknown"
 plugin_name = "project-model-swift"
 
 [[artifact]]
+package = "go-project-model"
+artifact = "go_project_model.wasm"
+kind = "plugin"
+source_repo = "basalt-plugin-go-project-model"
+target = "wasm32-unknown-unknown"
+plugin_name = "project-model-go"
+
+[[artifact]]
 package = "dotnet-api-index"
 artifact = "dotnet_api_index.wasm"
 kind = "plugin"
@@ -176,6 +199,14 @@ target = "wasm32-unknown-unknown"
 plugin_name = "review-actions-rust"
 
 [[artifact]]
+package = "go-review-actions"
+artifact = "go_review_actions.wasm"
+kind = "plugin"
+source_repo = "basalt-plugin-go-review-actions"
+target = "wasm32-unknown-unknown"
+plugin_name = "review-actions-go"
+
+[[artifact]]
 package = "lsp-gleam"
 artifact = "lsp_gleam.wasm"
 kind = "plugin"
@@ -190,6 +221,14 @@ kind = "plugin"
 source_repo = "basalt-plugin-lsp-rust-analyzer"
 target = "wasm32-unknown-unknown"
 plugin_name = "lsp-rust-analyzer"
+
+[[artifact]]
+package = "lsp-gopls"
+artifact = "lsp_gopls.wasm"
+kind = "plugin"
+source_repo = "basalt-plugin-lsp-gopls"
+target = "wasm32-unknown-unknown"
+plugin_name = "lsp-gopls"
 
 [[artifact]]
 package = "swift-lsp"

@@ -1,0 +1,16 @@
+[package]
+name = "basalt-plugin-parser-go"
+version = "0.1.0"
+edition = "2021"
+description = "Tree-sitter Go parser plugin for Basalt"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+tree-sitter = "0.20"
+tree-sitter-go = "0.20"
+
+[dependencies.language-core]
+path = "../../../crates/language-core"

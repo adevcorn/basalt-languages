@@ -8,11 +8,11 @@ plugin artifact and the manifests that group them:
 - **Language packs** (`packs/`) own the parser and parser-derived semantic facts:
   `language-csharp`, `language-kotlin`, `language-gleam`, `language-typescript`,
   `language-yaml`, `language-rust`, `language-swift`, `language-c`,
-  `language-markdown`, `language-toml`.
+  `language-markdown`, `language-toml`, `language-go`.
 - **Providers** (`plugins/providers/`) own toolchain/workflow concerns: project
   models, API indexes, review actions, LSP bridges, and framework add-ons.
 - **Presets** (`presets/`) are curated install groups that pin packs and providers,
-  e.g. `dotnet`, `kotlin-android`, `gleam`, `web`, `rust`, `swift`.
+  e.g. `dotnet`, `kotlin-android`, `gleam`, `web`, `rust`, `swift`, `go`.
 
 The ownership contract and migration plan live in
 [`../LANGUAGE_PLUGIN_CONSOLIDATION_PLAN.md`](../LANGUAGE_PLUGIN_CONSOLIDATION_PLAN.md).
@@ -122,7 +122,7 @@ imported instead of the stale in-tree copy under `basalt/`.
   `opt-level = "z"`; providers may grow slightly compared with their old `"s"`.
 - Parsers keep their original filenames (`cs.wasm`, `kt.wasm`, `gleam.wasm`,
   `ts.wasm`, `yaml.wasm`, `rs.wasm`, `swift.wasm`, `c.wasm`, `md.wasm`,
-  `toml.wasm`) so existing `ParserRegistry` discovery keeps working.
+  `toml.wasm`, `go.wasm`) so existing `ParserRegistry` discovery keeps working.
 - `semantic-facts-typescript` gained a host-only `invoke_capability` stub so
   `cargo check`/`cargo test` works off-wasm; the wasm build uses the SDK's real
   host-capability import.
